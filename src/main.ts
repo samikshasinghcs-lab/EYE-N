@@ -106,7 +106,7 @@ function updateAuditDOM() {
     ? audit
         .map(
           (x) =>
-            `<div class="audit-row"><span>${escapeHTML(x.event)}</span><small class="tabular-nums">${escapeHTML(x.time)}</small></div>`
+            `<div class="audit-row"><span class="mono-text">${escapeHTML(x.event)}</span><small class="tabular-nums">${escapeHTML(x.time)}</small></div>`
         )
         .join('')
     : '<div class="empty-note">No session events recorded yet.</div>';
@@ -126,11 +126,11 @@ function updateConfirmedActionsDOM() {
       <div class="receipt-item">
         <div class="receipt-top">
           <strong>${escapeHTML(a.action)}</strong>
-          <span class="receipt-badge">${escapeHTML(a.status)}</span>
+          <span class="meta-kicker">${escapeHTML(a.status)}</span>
         </div>
         <div class="receipt-meta">
           <span>${escapeHTML(a.channel)}</span>
-          <span class="tabular-nums">${escapeHTML(a.id)} · ${escapeHTML(a.timestamp)}</span>
+          <span class="tabular-nums mono-text">${escapeHTML(a.id)} · ${escapeHTML(a.timestamp)}</span>
         </div>
       </div>`
     )
@@ -152,7 +152,7 @@ function updateRetailLedgerDOM() {
           (row) => `
         <div class="ledger-row ${row.status === 'REVERTED' ? 'reverted' : ''}">
           <span class="tabular-nums"><b>SKU ${escapeHTML(row.sku)}</b> · ${row.counted}/${row.expected} (${row.damaged} dmg)</span>
-          <span class="tabular-nums">Var: ${row.variancePercent.toFixed(1)}%</span>
+          <span class="tabular-nums mono-text">Var ${row.variancePercent.toFixed(1)}%</span>
           <span class="ledger-status ${row.status === 'REVERTED' ? 'status-reverted' : 'status-committed'}">${row.status}</span>
         </div>`
         )
@@ -165,11 +165,11 @@ function updateGlassesCardDOM(card: LumenCard) {
   const riskEl = el('glasses-risk');
   const badgeEl = el('glasses-badge');
   const linesEl = el('glasses-lines');
-  if (riskEl) riskEl.textContent = `${card.title} · RISK: ${card.risk}`;
+  if (riskEl) riskEl.textContent = `${card.title}  //  RISK: ${card.risk}`;
   if (badgeEl) badgeEl.textContent = card.badge;
   if (linesEl) {
     linesEl.innerHTML = card.lines
-      .map((l, idx) => `<div class="g2-line"><span class="g2-idx">${idx + 1}.</span> ${escapeHTML(l)}</div>`)
+      .map((l, idx) => `<div class="g2-line"><span class="g2-idx">0${idx + 1}</span> ${escapeHTML(l)}</div>`)
       .join('');
   }
   evenG2.renderCardToGlasses(card, currentMode().name);
@@ -179,7 +179,7 @@ function updateBridgeBannerDOM() {
   const banner = el('bridge-status-text');
   if (!banner) return;
   banner.textContent = `${bridgeStatus.deviceModel} · ${
-    bridgeStatus.connected ? 'NATIVE WEBVIEW CONNECTED' : 'EVEN SDK SIMULATOR BRIDGE'
+    bridgeStatus.connected ? 'NATIVE WEBVIEW' : 'SDK SIMULATOR BRIDGE'
   } · ${bridgeStatus.lastEvent}`;
 }
 
@@ -202,96 +202,165 @@ function render() {
   document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <div class="shell">
       <aside class="side" aria-label="Workplace modes navigation">
-        <div class="logo">
-          <span class="orb" aria-hidden="true">◉</span>
-          <div>
+        <div class="brand-block">
+          <div class="brand-mark">
             <strong>EYE-N.</strong>
-            <small>SEE IT · SOLVE IT · SEND IT</small>
+            <span class="brand-model">G2</span>
           </div>
+          <small>See it. Solve it. Send it.</small>
         </div>
-        <div class="side-label">WORK MODES (7)</div>
-        ${MODE_ORDER.map((id, i) => {
-          const x = MODE_CONFIGS[id];
-          return `
-            <button type="button" class="mode ${i === selectedModeIndex ? 'chosen' : ''}" data-mode="${i}" aria-label="Select mode ${x.name}">
-              <span class="mode-num tabular-nums">0${i + 1}</span>
-              <span>${escapeHTML(x.name)}<small>${escapeHTML(x.tag)}</small></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </button>
-          `;
-        }).join('')}
+
+        <div class="side-label">01–07 WORKPLACE MODES</div>
+        <nav class="mode-list" aria-label="Seven workplace modes">
+          ${MODE_ORDER.map((id, i) => {
+            const x = MODE_CONFIGS[id];
+            return `
+              <button type="button" class="mode ${i === selectedModeIndex ? 'chosen' : ''}" data-mode="${i}" aria-label="Select mode ${x.name}">
+                <span class="mode-num tabular-nums">0${i + 1}</span>
+                <span class="mode-label-wrap">
+                  <span class="mode-title">${escapeHTML(x.name)}</span>
+                  <small>${escapeHTML(x.tag)}</small>
+                </span>
+              </button>
+            `;
+          }).join('')}
+        </nav>
+
         <div class="side-bottom">
-          <span class="dot" aria-hidden="true"></span> ONE CONTEXT · ONE CARD · ONE DECISION
+          <div class="side-spec">576 × 288 MICRO-OLED</div>
+          <div class="side-sub">Even Hub SDK v0.0.16 · 4-bit Green</div>
         </div>
       </aside>
 
       <main class="main">
         <header class="top">
-          <div>
-            <span class="eyebrow">EYE-N. · EVEN REALITIES G2 (576 × 288 MICRO-OLED)</span>
+          <div class="top-title-group">
+            <div class="meta-strip">
+              <span>EVEN REALITIES G2</span>
+              <span aria-hidden="true">·</span>
+              <span>READ &amp; WRITE DECISION ENGINE</span>
+              <span aria-hidden="true">·</span>
+              <span>PRE-MODEL REDACTION</span>
+            </div>
             <h1>See it. Solve it. Send it.</h1>
             <p class="top-sub">One context. One useful card. One human decision.</p>
           </div>
-          <div class="top-badges">
-            <div class="privacy-pill">⌁ PRIVACY-FIRST · REDACTED</div>
+          <div class="top-actions">
+            <button type="button" id="open-kit-btn" class="kit-btn">DoraHacks Submission Kit</button>
           </div>
         </header>
 
+        <dialog id="submission-kit-modal" class="kit-modal" aria-label="DoraHacks Submission Kit">
+          <div class="kit-modal-inner">
+            <div class="kit-modal-head">
+              <div>
+                <span class="eyebrow">PHONE SUBMISSION READY · NO LAPTOP OR GLASSES REQUIRED</span>
+                <h2>DoraHacks Copy-Paste &amp; Video Guide</h2>
+              </div>
+              <button type="button" id="close-kit-btn" class="quiet small">Close</button>
+            </div>
+            <div class="kit-modal-body">
+              <div class="kit-box">
+                <strong>1. Record Your 2-Minute Demo Video on Your Phone Screen Recorder</strong>
+                <p>1. Close this modal and start your phone's built-in <b>Screen Recorder</b>.<br/>
+                2. Tap <b>Generate 3-Line Card</b> under 01 DEVOPS RUNBOOK (shows live secret redaction + 576×288 G2 card).<br/>
+                3. Tap <b>Test Unconfirmed Block</b> (shows HTTP 403 block), then tap <b>Temple TAP · Confirm</b> (records verified receipt).<br/>
+                4. Scroll to <b>Retail Voice-to-Ledger</b>, tap <b>Commit Ledger Row</b> (shows &gt;20% shrinkage block), check <b>Manager sign-off override</b>, tap <b>Commit Ledger Row</b>, then tap <b>Undo (10s)</b>.<br/>
+                5. Tap <b>Temple HOLD · Wipe</b> to trigger the session kill switch. Upload the video to YouTube, Google Drive, or Loom.</p>
+              </div>
+              <div class="kit-box">
+                <strong>2. Tracks to Select on DoraHacks</strong>
+                <code>Primary Track: 04 · AI Assistants &amp; Work  |  Secondary Track: 01 · Messaging &amp; News (+ Best Telegram Integration)</code>
+              </div>
+              <div class="kit-box">
+                <strong>3. One-Tap Copy Description &amp; Pre-Nov 23 Disclosure</strong>
+                <textarea id="kit-copy-textarea" readonly rows="7">EYE-N. — See it. Solve it. Send it.
+One context. One useful card. One human decision.
+
+Problem: Frontline engineers, on-call SREs, and retail associates lose focus when pulling out a phone to read Telegram/Slack alerts, verify sales margin floors, or log stock counts, while risking leaking secrets/PII to LLMs.
+Who it is for: DevOps/SRE teams on Telegram & Slack, retail inventory teams, and field technicians.
+How it works on Even G2 (576x288):
+1. Read & Redact: Captures voice/Telegram cues via Push-to-Talk (bridge.audioControl) and masks API keys ([SECRET]), emails ([EMAIL]), phone numbers, and names ([IDENTIFIER]) before calling the model.
+2. Solve: Validates output into a strict 3-line LumenCard (<=44 chars/line) validated by @evenrealities/even_hub_sdk v0.0.16 (validateEvenHubPageContainer).
+3. Write: One Temple TAP (CLICK_EVENT) confirms and dispatches; 2x TAP (DOUBLE_CLICK_EVENT) cancels; Temple HOLD (LONG_PRESS_EVENT) wipes browser and server session memory. Unconfirmed actions are blocked (HTTP 403/422).
+
+Pre-Nov 23 Disclosure: 100% of EYE-N. application code was built during the Heads Up Hackathon (Nov 23–29, 2026) using open-source packages (@evenrealities/even_hub_sdk, express, vite, @google/genai).</textarea>
+                <div class="controls">
+                  <button type="button" id="copy-kit-text-btn" class="primary small">Copy Description Text</button>
+                  <a href="/EYE-N_Final_Submission.tar.gz" download="EYE-N_Final_Submission.tar.gz" class="kit-download-link">Download Project Archive (.tar.gz)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </dialog>
+
         <div class="workspace">
           <section class="left">
-            <div class="device-wrap">
+            <div class="optical-unit">
               <div class="device-toolbar">
-                <span id="bridge-status-text" class="bridge-status-text">${escapeHTML(bridgeStatus.deviceModel)} · ${
-                  bridgeStatus.connected ? 'NATIVE WEBVIEW' : 'EVEN SDK BRIDGE'
-                } · ${escapeHTML(bridgeStatus.lastEvent)}</span>
-                <div class="hw-sim-btns">
+                <div class="bridge-meta">
+                  <span class="hardware-tag">OPTICAL WAVEGUIDE SIMULATOR</span>
+                  <span id="bridge-status-text" class="bridge-status-text">${escapeHTML(bridgeStatus.deviceModel)} · ${
+                    bridgeStatus.connected ? 'NATIVE WEBVIEW' : 'SDK SIMULATOR BRIDGE'
+                  } · ${escapeHTML(bridgeStatus.lastEvent)}</span>
+                </div>
+                <div class="hw-sim-btns" role="group" aria-label="Even G2 Temple and R1 Ring Hardware Controls">
                   <button type="button" id="sim-tap-btn" class="hw-btn" aria-label="Simulate Even G2 Temple Tap to Confirm">Temple TAP · Confirm</button>
                   <button type="button" id="sim-double-btn" class="hw-btn" aria-label="Simulate Even G2 Temple Double Tap to Cancel">2× TAP · Cancel</button>
                   <button type="button" id="sim-hold-btn" class="hw-btn hw-btn-warn" aria-label="Simulate Even G2 Temple Hold to Wipe">Temple HOLD · Wipe</button>
                 </div>
               </div>
 
-              <div class="device" data-testid="even-g2-display">
-                <div class="device-head">
-                  <span>EYE-N. · G2</span>
-                  <span>${escapeHTML(m.name)}</span>
-                  <span id="glasses-badge" class="tag">${escapeHTML(activeCard.badge)}</span>
-                </div>
-                <div class="glance">
-                  <div id="glasses-risk" class="risk">${escapeHTML(activeCard.title)} · RISK: ${escapeHTML(activeCard.risk)}</div>
-                  <div id="glasses-lines" class="glance-lines">
-                    ${activeCard.lines
-                      .map((l, idx) => `<div class="g2-line"><span class="g2-idx">${idx + 1}.</span> ${escapeHTML(l)}</div>`)
-                      .join('')}
+              <div class="g2-bezel">
+                <div class="device" data-testid="even-g2-display">
+                  <div class="device-head">
+                    <span>EYE-N. // G2</span>
+                    <span>${escapeHTML(m.name)}</span>
+                    <span id="glasses-badge" class="g2-status-text">${escapeHTML(activeCard.badge)}</span>
                   </div>
-                  <div class="device-footer">
-                    <span>TAP · CONFIRM (${escapeHTML(activeCard.action.toUpperCase())})</span>
-                    <span>2× TAP · CANCEL · HOLD · WIPE</span>
+                  <div class="glance">
+                    <div id="glasses-risk" class="risk">${escapeHTML(activeCard.title)}  //  RISK: ${escapeHTML(activeCard.risk)}</div>
+                    <div id="glasses-lines" class="glance-lines">
+                      ${activeCard.lines
+                        .map((l, idx) => `<div class="g2-line"><span class="g2-idx">0${idx + 1}</span> ${escapeHTML(l)}</div>`)
+                        .join('')}
+                    </div>
+                    <div class="device-footer">
+                      <span>[TAP / R1] CONFIRM: ${escapeHTML(activeCard.action.toUpperCase())}</span>
+                      <span>[2× TAP] CANCEL  ·  [HOLD] WIPE</span>
+                    </div>
                   </div>
-                </div>
-                <div id="mic-banner" class="mic-state ${micActive ? 'mic-on' : ''}">
-                  <span class="mic-dot"></span>
-                  <span id="mic-text">${micActive ? 'MIC ON · CAPTURING WEARER VOICE' : 'MIC OFF · PUSH TO TALK'}</span>
+                  <div id="mic-banner" class="mic-state ${micActive ? 'mic-on' : ''}">
+                    <span class="mic-indicator-label">${micActive ? '[REC]' : '[IDLE]'}</span>
+                    <span id="mic-text">${micActive ? 'MIC ON · CAPTURING WEARER VOICE' : 'MIC OFF · PUSH TO TALK'}</span>
+                  </div>
                 </div>
               </div>
-              <div class="device-caption">576 × 288 MICRO-OLED · STRICT 3-LINE LUMENCARD SCHEMA · MAX 44 CHARS/LINE · SDK VALIDATED</div>
+
+              <div class="device-caption">
+                <span>576 × 288 GREEN MONOCHROME</span>
+                <span aria-hidden="true">·</span>
+                <span>3-LINE LUMENCARD SCHEMA (MAX 44 CHARS)</span>
+                <span aria-hidden="true">·</span>
+                <span>EVEN HUB SDK CONTAINER VALIDATED</span>
+              </div>
             </div>
 
-            <div class="control-card">
+            <div class="panel-card">
               <div class="section-head">
                 <div>
-                  <div class="eyebrow">SHARED AI PIPELINE · ${escapeHTML(m.name)}</div>
-                  <h2>Give EYE-N. a workplace cue</h2>
+                  <div class="eyebrow">01 · READ &amp; SOLVE PIPELINE · ${escapeHTML(m.name)}</div>
+                  <h2>Context intake &amp; pre-model redaction</h2>
                 </div>
-                <span class="pill">${m.synthetic ? 'SYNTHETIC / DEMO DATA' : 'LIVE WORKFLOW'}</span>
+                <span class="meta-kicker">${m.synthetic ? 'SYNTHETIC PLAYBOOK' : 'LIVE WORKFLOW'}</span>
               </div>
 
               <div class="domain-rule-strip">
-                <strong>Domain Safety Policy:</strong> ${escapeHTML(m.domainRuleSummary)}
+                <strong>Domain Guardrail:</strong> ${escapeHTML(m.domainRuleSummary)}
               </div>
 
               <div class="preset-row">
-                <span class="preset-label">Scenario presets:</span>
+                <span class="preset-label">Presets:</span>
                 ${m.samplePresets
                   .map(
                     (p, idx) =>
@@ -303,12 +372,12 @@ function render() {
               <div class="input-row">
                 <label for="cue" class="sr-only">Wearer voice or typed cue</label>
                 <input id="cue" value="${escapeHTML(m.cue)}" placeholder="Dictate or type a workplace cue..." />
-                <button type="button" id="talk" class="secondary">${micActive ? 'Stop mic' : '◉ Push to Talk'}</button>
+                <button type="button" id="talk" class="secondary">${micActive ? 'Stop Mic' : 'Push to Talk'}</button>
               </div>
 
               <div class="redaction-preview-box" id="redaction-preview">
                 <div class="redaction-header">
-                  <span>PRE-MODEL REDACTION PREVIEW (SENT TO AI)</span>
+                  <span>REDACTED PAYLOAD TRANSMITTED TO MODEL</span>
                   <span id="redaction-count-badge" class="tabular-nums">${initialRedaction.redactionCount} masked (${
                     initialRedaction.categories.join(', ') || 'none'
                   })</span>
@@ -321,8 +390,8 @@ function render() {
                   ? `<div class="margin-guard-banner" id="sales-margin-banner">
                       <strong>SALES MARGIN GUARD:</strong> Requested <b>${initialSales.requestedDiscount}%</b> · Policy Floor Cap: <b>${initialSales.maxAllowedFloor}%</b> · ${
                         initialSales.exceedsFloor
-                          ? '⚠ Exceeds floor — Deal-Desk approval gate active'
-                          : '✓ Within permitted margin floor'
+                          ? 'Exceeds floor — Deal-Desk approval gate active'
+                          : 'Within permitted margin floor'
                       }
                     </div>`
                   : ''
@@ -335,39 +404,38 @@ function render() {
                 </label>
                 <label class="checkbox-label">
                   <input type="checkbox" id="simulate-error-checkbox" ${simulateFailureMode ? 'checked' : ''} />
-                  <span>Simulate upstream failure (test retry & fallback)</span>
+                  <span>Simulate upstream failure (test retry &amp; fallback)</span>
                 </label>
               </div>
 
               <div class="controls">
-                <button type="button" id="draft" class="primary">✦ Generate card</button>
-                <button type="button" id="confirm" class="secondary" ${draftData ? '' : 'disabled'}>✓ Confirm action</button>
-                <button type="button" id="test-unconfirmed" class="quiet" title="Prove unconfirmed actions are rejected by backend">Test unconfirmed block</button>
+                <button type="button" id="draft" class="primary">Generate 3-Line Card</button>
+                <button type="button" id="confirm" class="secondary" ${draftData ? '' : 'disabled'}>Confirm Action</button>
+                <button type="button" id="test-unconfirmed" class="quiet" title="Prove unconfirmed actions are rejected by backend">Test Unconfirmed Block</button>
                 <button type="button" id="cancel" class="quiet">Cancel</button>
               </div>
 
               <div class="response" id="response">
-                <div class="response-icon">✦</div>
-                <div>
+                <div class="response-body">
                   <strong>Draft first. Act only after explicit human confirmation.</strong>
                   <p>Pre-transmission redaction masks emails, phone numbers, secrets, and named identifiers before calling Gemini / OpenRouter.</p>
                 </div>
               </div>
             </div>
 
-            <div class="retail-card">
+            <div class="panel-card">
               <div class="section-head">
                 <div>
-                  <div class="eyebrow">RETAIL VOICE-TO-LEDGER</div>
-                  <h2>Configurable shrinkage gate & 10-second undo</h2>
+                  <div class="eyebrow">02 · RETAIL VOICE-TO-LEDGER</div>
+                  <h2>Configurable shrinkage gate &amp; 10-second undo</h2>
                 </div>
-                <span id="threshold-pill" class="pill amber tabular-nums">${retailThresholdPercent}% SHRINKAGE GATE</span>
+                <span id="threshold-pill" class="meta-kicker amber-text tabular-nums">${retailThresholdPercent}% SHRINKAGE THRESHOLD</span>
               </div>
 
               <div class="threshold-config-row">
-                <label for="retail-threshold-input">Configurable variance threshold (%):</label>
+                <label for="retail-threshold-input">Variance threshold (%):</label>
                 <input type="number" id="retail-threshold-input" min="1" max="80" value="${retailThresholdPercent}" class="threshold-num-input tabular-nums" />
-                <span class="threshold-hint">(Demo default: 20% — variance above threshold blocks commit without manager sign-off)</span>
+                <span class="threshold-hint">Default 20% — variance above threshold requires manager sign-off</span>
               </div>
 
               <label for="retailcue" class="sr-only">Retail stock count input</label>
@@ -379,69 +447,104 @@ function render() {
                 </label>
               </div>
               <div class="controls">
-                <button type="button" id="retail-preview" class="secondary">Validate count</button>
-                <button type="button" id="retail-commit-btn" class="primary">Commit ledger row</button>
+                <button type="button" id="retail-preview" class="secondary">Validate Count</button>
+                <button type="button" id="retail-commit-btn" class="primary">Commit Ledger Row</button>
                 <button type="button" id="undo" class="quiet" ${
                   activeRetailRowId && Date.now() < undoDeadline ? '' : 'disabled'
-                }>↶ Undo (10s)</button>
+                }>Undo (10s)</button>
               </div>
               <div id="retailresult" class="response compact">
-                <p>Server in-memory ledger preview (never fakes a Google Sheets write). Shrinkage above ${retailThresholdPercent}% requires manager approval.</p>
+                <div class="response-body">
+                  <p>Server in-memory ledger preview (never fakes a Google Sheets write). Shrinkage above ${retailThresholdPercent}% requires manager approval.</p>
+                </div>
               </div>
               <div id="retail-ledger-table" class="ledger-table-wrap"></div>
             </div>
           </section>
 
           <section class="right">
-            <div class="trust-card">
+            <div class="panel-card">
               <div class="section-head">
                 <div>
-                  <div class="eyebrow">SHARED TRUST LAYER</div>
-                  <h2>Safety & observable trust</h2>
+                  <div class="eyebrow">SHARED TRUST ARCHITECTURE</div>
+                  <h2>Privacy &amp; wearer control</h2>
                 </div>
-                <span class="shield" aria-hidden="true">⌑</span>
+                <span class="meta-kicker">VERIFIED</span>
               </div>
               <div class="trust-list">
-                <div><span class="check">✓</span><span><b>Wearer-controlled push-to-talk</b><small>Visible MIC ON indicator; no persistent audio recording</small></span></div>
-                <div><span class="check">✓</span><span><b>Redaction before AI transmission</b><small>Masks emails, numbers, API secrets & named identifiers</small></span></div>
-                <div><span class="check">✓</span><span><b>Strict 3-line LumenCard validator</b><small>Enforces risk enum, 44-char line limit & domain safety invariants</small></span></div>
-                <div><span class="check">✓</span><span><b>Human confirmation gate</b><small>Unconfirmed or high-risk unacknowledged actions are rejected (HTTP 403/422)</small></span></div>
-                <div><span class="check">✓</span><span><b>No face ID or covert listening</b><small>Zero person identification or background transcript storage</small></span></div>
+                <div class="trust-row">
+                  <span class="trust-index">01</span>
+                  <div>
+                    <b>Wearer-controlled push-to-talk</b>
+                    <small>Visible [REC] indicator on G2 display; zero background audio recording</small>
+                  </div>
+                </div>
+                <div class="trust-row">
+                  <span class="trust-index">02</span>
+                  <div>
+                    <b>Redaction before AI transmission</b>
+                    <small>Masks emails, numbers, API keys &amp; named identifiers prior to model call</small>
+                  </div>
+                </div>
+                <div class="trust-row">
+                  <span class="trust-index">03</span>
+                  <div>
+                    <b>Strict 3-line LumenCard validator</b>
+                    <small>Enforces risk enum, 44-char line limit &amp; domain safety invariants</small>
+                  </div>
+                </div>
+                <div class="trust-row">
+                  <span class="trust-index">04</span>
+                  <div>
+                    <b>Human confirmation gate</b>
+                    <small>Unconfirmed or high-risk unacknowledged actions rejected (HTTP 403/422)</small>
+                  </div>
+                </div>
+                <div class="trust-row">
+                  <span class="trust-index">05</span>
+                  <div>
+                    <b>No face ID or covert listening</b>
+                    <small>Zero bystander identification or persistent transcript storage</small>
+                  </div>
+                </div>
               </div>
-              <button type="button" id="wipe" class="wipe">Hold 1.2s · Wipe session (or Double-Click)</button>
-              <div id="wipe-status" class="wipe-status">Session active · hold 1.2s to wipe transient browser & backend session queues</div>
+              <button type="button" id="wipe" class="wipe">Hold 1.2s · Wipe Session Memory (or Double-Click)</button>
+              <div id="wipe-status" class="wipe-status">Session active · hold 1.2s to purge browser &amp; backend session queues</div>
             </div>
 
-            <div class="audit-card">
+            <div class="panel-card">
               <div class="section-head">
                 <div>
-                  <div class="eyebrow">CONFIRMED ACTION QUEUE</div>
-                  <h2>Verified execution receipts</h2>
+                  <div class="eyebrow">WRITE VERIFICATION</div>
+                  <h2>Confirmed action receipts</h2>
                 </div>
-                <span class="pill">HONEST STATUS</span>
+                <span class="meta-kicker">HONEST STATUS</span>
               </div>
               <div id="confirmed-actions-list" class="receipt-list"></div>
             </div>
 
-            <div class="audit-card">
+            <div class="panel-card">
               <div class="section-head">
                 <div>
-                  <div class="eyebrow">CONTENT-FREE AUDIT LOG</div>
-                  <h2>Audit events</h2>
+                  <div class="eyebrow">CONTENT-FREE TELEMETRY</div>
+                  <h2>Audit log</h2>
                 </div>
-                <span class="pill">METADATA ONLY</span>
+                <span class="meta-kicker">METADATA ONLY</span>
               </div>
               <div id="audit" class="audit"></div>
             </div>
 
-            <div class="disclaimer">
-              <b>Product positioning & honest hardware scope</b>
-              <p><b>EYE-N.</b> is a shared contextual decision-support platform for workplace smart glasses across frontline operations (DevOps, Retail, Field Service). Built with <code>@evenrealities/even_hub_sdk</code> v0.0.16 for Even G2 576×288 displays. Synthetic Healthcare, Legal, Field Service, and Hospitality modes use sample playbooks and are not medical or legal advice. Session wipe clears browser and server session memory; it does not claim to erase upstream model provider logs once transmitted.</p>
+            <div class="panel-card disclaimer">
+              <div class="eyebrow">HARDWARE &amp; SCOPE DISCLOSURE</div>
+              <p><b>EYE-N.</b> is a shared decision-support layer for Even Realities G2 smart glasses across frontline operations (DevOps, Retail, Field Service). Built with <code>@evenrealities/even_hub_sdk</code> v0.0.16 (<code>576×288</code> micro-OLED). Synthetic modes use sample playbooks and are not medical or legal advice. Session wipe clears browser and server session memory; it does not claim to erase upstream model provider logs once transmitted.</p>
             </div>
           </section>
         </div>
 
-        <footer>EYE-N. · See it. Solve it. Send it. · One context. One useful card. One human decision.</footer>
+        <footer>
+          <span>EYE-N. · See it. Solve it. Send it.</span>
+          <span>Even Realities G2 · Track 04 (AI &amp; Work) + Track 01 (Telegram &amp; Messaging)</span>
+        </footer>
       </main>
     </div>
   `;
@@ -488,7 +591,7 @@ function wireEvents() {
       retailThresholdPercent = Math.min(80, Math.max(1, Number(thresholdInput.value) || 20));
       thresholdInput.value = String(retailThresholdPercent);
       const pill = el('threshold-pill');
-      if (pill) pill.textContent = `${retailThresholdPercent}% SHRINKAGE GATE`;
+      if (pill) pill.textContent = `${retailThresholdPercent}% SHRINKAGE THRESHOLD`;
     });
   }
 
@@ -525,6 +628,29 @@ function wireEvents() {
     evenG2.simulateHardwareEvent('HOLD_WIPE');
   });
 
+  const kitModal = el<HTMLDialogElement>('submission-kit-modal');
+  el('open-kit-btn')?.addEventListener('click', () => {
+    kitModal?.showModal();
+  });
+  el('close-kit-btn')?.addEventListener('click', () => {
+    kitModal?.close();
+  });
+  el('copy-kit-text-btn')?.addEventListener('click', () => {
+    const ta = el<HTMLTextAreaElement>('kit-copy-textarea');
+    const copyBtn = el<HTMLButtonElement>('copy-kit-text-btn');
+    if (ta) {
+      navigator.clipboard?.writeText(ta.value).catch(() => {
+        ta.select();
+      });
+      if (copyBtn) {
+        copyBtn.textContent = 'Copied to Clipboard';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy Description Text';
+        }, 2000);
+      }
+    }
+  });
+
   holdToWipe();
 }
 
@@ -543,8 +669,8 @@ function updateLiveRedactionPreview(rawCue: string) {
     if (salesBanner) {
       salesBanner.innerHTML = `<strong>SALES MARGIN GUARD:</strong> Requested <b>${s.requestedDiscount}%</b> · Policy Floor Cap: <b>${s.maxAllowedFloor}%</b> · ${
         s.exceedsFloor
-          ? '⚠ Exceeds floor — Deal-Desk approval gate active'
-          : '✓ Within permitted margin floor'
+          ? 'Exceeds floor — Deal-Desk approval gate active'
+          : 'Within permitted margin floor'
       }`;
     }
   }
@@ -558,9 +684,8 @@ async function generateCard() {
   if (!rawCue) {
     if (responseEl) {
       responseEl.innerHTML = `
-        <div class="response-icon warn-icon">⚠</div>
-        <div>
-          <strong>EMPTY INPUT CUE</strong>
+        <div class="response-body">
+          <strong class="warn-text">EMPTY INPUT CUE</strong>
           <p>Please dictate or type a workplace cue (or select a scenario preset) before generating a card.</p>
         </div>`;
     }
@@ -573,9 +698,8 @@ async function generateCard() {
 
   if (responseEl) {
     responseEl.innerHTML = `
-      <div class="response-icon">◌</div>
-      <div>
-        <strong>Redacting cue & generating validated 3-line G2 card…</strong>
+      <div class="response-body">
+        <strong>Redacting cue &amp; generating validated 3-line G2 card…</strong>
         <p>Applying pre-model privacy redaction and strict LumenCard schema validation.</p>
       </div>`;
   }
@@ -603,13 +727,12 @@ async function generateCard() {
 
     if (responseEl) {
       responseEl.innerHTML = `
-        <div class="response-icon">✦</div>
         <div class="response-body">
           <div class="response-title-row">
             <strong>${escapeHTML(draftData.title)} · RISK: ${escapeHTML(draftData.risk)}</strong>
             <span class="latency-tag tabular-nums">${draftData.latencyMs}ms · Schema Valid</span>
           </div>
-          <p>${draftData.lines.map((l) => escapeHTML(l)).join(' · ')}</p>
+          <p>${draftData.lines.map((l) => escapeHTML(l)).join('  /  ')}</p>
           <small>${escapeHTML(draftData.provider)} · Redacted ${draftData.redactionCount} item(s) · Proposed Action: <b>${escapeHTML(draftData.action)}</b></small>
         </div>`;
     }
@@ -620,12 +743,11 @@ async function generateCard() {
     const msg = err instanceof Error ? err.message : 'Network or model failure';
     if (responseEl) {
       responseEl.innerHTML = `
-        <div class="response-icon warn-icon">⚠</div>
         <div class="response-body">
-          <strong>AI PIPELINE FAILURE · NO ACTION EXECUTED</strong>
+          <strong class="warn-text">AI PIPELINE FAILURE · NO ACTION EXECUTED</strong>
           <p>${escapeHTML(msg)}. Unconfirmed drafts never execute automatically.</p>
           <div class="retry-row">
-            <button type="button" id="retry-clean-btn" class="secondary small">↻ Retry with Policy Fallback</button>
+            <button type="button" id="retry-clean-btn" class="secondary small">Retry with Policy Fallback</button>
           </div>
         </div>`;
       el('retry-clean-btn')?.addEventListener('click', () => {
@@ -666,9 +788,8 @@ async function confirmAction(explicitConfirmed: boolean) {
     if (!r.ok) {
       if (responseEl) {
         responseEl.innerHTML = `
-          <div class="response-icon warn-icon">⊘</div>
-          <div>
-            <strong>EXECUTION BLOCKED BY CONFIRMATION GATE (HTTP ${r.status})</strong>
+          <div class="response-body">
+            <strong class="warn-text">EXECUTION BLOCKED BY CONFIRMATION GATE (HTTP ${r.status})</strong>
             <p>${escapeHTML(data.error || 'Action blocked')}</p>
           </div>`;
       }
@@ -681,8 +802,7 @@ async function confirmAction(explicitConfirmed: boolean) {
 
     if (responseEl) {
       responseEl.innerHTML = `
-        <div class="response-icon">✓</div>
-        <div>
+        <div class="response-body">
           <strong>CONFIRMED · ${escapeHTML(data.receipt.id)} (${escapeHTML(data.receipt.status)})</strong>
           <p>Action <b>${escapeHTML(data.receipt.action)}</b> recorded in <b>${escapeHTML(data.receipt.channel)}</b>.</p>
           <small class="tabular-nums">Status: ${escapeHTML(data.receipt.status)} at ${escapeHTML(data.receipt.timestamp)}</small>
@@ -695,9 +815,8 @@ async function confirmAction(explicitConfirmed: boolean) {
   } catch {
     if (responseEl) {
       responseEl.innerHTML = `
-        <div class="response-icon warn-icon">⚠</div>
-        <div>
-          <strong>ACTION DISPATCH FAILED</strong>
+        <div class="response-body">
+          <strong class="warn-text">ACTION DISPATCH FAILED</strong>
           <p>Could not reach confirmation endpoint. Action was not executed.</p>
         </div>`;
     }
@@ -711,8 +830,7 @@ function cancelDraft() {
   const responseEl = el('response');
   if (responseEl) {
     responseEl.innerHTML = `
-      <div class="response-icon">—</div>
-      <div>
+      <div class="response-body">
         <strong>Draft cancelled</strong>
         <p>No external action was executed.</p>
       </div>`;
@@ -734,7 +852,7 @@ async function toggleMic() {
   const talkBtn = el('talk');
   if (micBanner) micBanner.classList.add('mic-on');
   if (micText) micText.textContent = 'MIC ON · CAPTURING WEARER VOICE';
-  if (talkBtn) talkBtn.textContent = 'Stop mic';
+  if (talkBtn) talkBtn.textContent = 'Stop Mic';
   addLocalAudit('MIC_ON (PUSH_TO_TALK)');
 
   const Speech = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -742,10 +860,9 @@ async function toggleMic() {
     const responseEl = el('response');
     if (responseEl) {
       responseEl.innerHTML = `
-        <div class="response-icon">◉</div>
-        <div>
+        <div class="response-body">
           <strong>MIC ON Indicator Active (Hardware / Push-to-Talk Mode)</strong>
-          <p>Even G2 MIC ON state engaged. Browser WebSpeech API is unavailable in this environment—use typed cue or scenario presets, then tap Stop mic.</p>
+          <p>Even G2 MIC ON state engaged. Browser WebSpeech API is unavailable in this environment—use typed cue or scenario presets, then tap Stop Mic.</p>
         </div>`;
     }
     return;
@@ -792,7 +909,7 @@ function stopMic() {
   const talkBtn = el('talk');
   if (micBanner) micBanner.classList.remove('mic-on');
   if (micText) micText.textContent = 'MIC OFF · PUSH TO TALK';
-  if (talkBtn) talkBtn.textContent = '◉ Push to Talk';
+  if (talkBtn) talkBtn.textContent = 'Push to Talk';
 }
 
 function retailValidateLocal() {
@@ -803,27 +920,27 @@ function retailValidateLocal() {
 
   if (!v) {
     resEl.innerHTML =
-      '<p>Enter SKU, expected, and counted quantities (e.g. SKU 402 · expected 20 · counted 14 · damaged 2).</p>';
+      '<div class="response-body"><p>Enter SKU, expected, and counted quantities (e.g. SKU 402 · expected 20 · counted 14 · damaged 2).</p></div>';
     return;
   }
 
   resEl.innerHTML = `
-    <div>
-      <b>${
+    <div class="response-body">
+      <strong class="${v.requiresManagerGate ? 'warn-text' : ''}">${
         v.requiresManagerGate
-          ? `⚠ >${v.thresholdPercent}% SHRINKAGE GATE TRIGGERED (MANAGER APPROVAL REQUIRED)`
-          : `✓ COUNT WITHIN ${v.thresholdPercent}% THRESHOLD`
-      }</b>
+          ? `SHRINKAGE GATE TRIGGERED (>${v.thresholdPercent}% THRESHOLD — MANAGER APPROVAL REQUIRED)`
+          : `COUNT VALIDATED (WITHIN ${v.thresholdPercent}% THRESHOLD)`
+      }</strong>
       <p class="tabular-nums">SKU ${escapeHTML(v.sku)} · Expected: ${v.expected} · Counted: ${v.counted} · Damaged: ${
     v.damaged
   } · Variance: <b>${v.variancePercent}%</b></p>
-      <p>${
+      <small>${
         v.requiresManagerGate
           ? 'Commit is blocked unless Manager sign-off override is checked above.'
           : v.reorderSuggested
           ? 'Low net stock detected — reorder suggested upon commit.'
           : 'Ready to commit row to server in-memory retail ledger.'
-      }</p>
+      }</small>
     </div>`;
   addLocalAudit(
     v.requiresManagerGate
@@ -852,8 +969,8 @@ async function commitRetailServer() {
 
     if (!r.ok) {
       resEl.innerHTML = `
-        <div>
-          <b class="warn-text">⊘ LEDGER COMMIT BLOCKED (${r.status})</b>
+        <div class="response-body">
+          <strong class="warn-text">LEDGER COMMIT BLOCKED (HTTP ${r.status})</strong>
           <p>${escapeHTML(data.error || 'Blocked by shrinkage threshold gate')}</p>
         </div>`;
       addLocalAudit('RETAIL_COMMIT_BLOCKED_GATE');
@@ -868,7 +985,7 @@ async function commitRetailServer() {
     startUndoCountdown();
     addLocalAudit(`RETAIL_COMMITTED (${data.row.id})`);
   } catch {
-    resEl.innerHTML = '<p>Failed to commit retail ledger row.</p>';
+    resEl.innerHTML = '<div class="response-body"><p>Failed to commit retail ledger row.</p></div>';
   }
 }
 
@@ -882,19 +999,19 @@ function startUndoCountdown() {
       if (undoInterval) clearInterval(undoInterval);
       if (undoBtn) {
         undoBtn.disabled = true;
-        undoBtn.textContent = '↶ Undo (expired)';
+        undoBtn.textContent = 'Undo (expired)';
       }
       return;
     }
     const secs = Math.ceil(remainingMs / 1000);
     if (undoBtn) {
       undoBtn.disabled = false;
-      undoBtn.textContent = `↶ Undo (${secs}s)`;
+      undoBtn.textContent = `Undo (${secs}s)`;
     }
     if (resEl) {
-      resEl.innerHTML = `<p class="tabular-nums"><b>IN-MEMORY LEDGER ROW COMMITTED (${escapeHTML(
+      resEl.innerHTML = `<div class="response-body"><p class="tabular-nums"><b>IN-MEMORY LEDGER ROW COMMITTED (${escapeHTML(
         activeRetailRowId
-      )})</b> · 10-second reversal window active (${secs}s remaining).</p>`;
+      )})</b> · 10-second reversal window active (${secs}s remaining).</p></div>`;
     }
   };
   updateBtn();
@@ -913,7 +1030,7 @@ async function undoRetailServer() {
     });
     const data = await r.json();
     if (!r.ok) {
-      if (resEl) resEl.innerHTML = `<p>${escapeHTML(data.error || 'Undo window expired.')}</p>`;
+      if (resEl) resEl.innerHTML = `<div class="response-body"><p>${escapeHTML(data.error || 'Undo window expired.')}</p></div>`;
       return;
     }
 
@@ -926,16 +1043,16 @@ async function undoRetailServer() {
     const undoBtn = el<HTMLButtonElement>('undo');
     if (undoBtn) {
       undoBtn.disabled = true;
-      undoBtn.textContent = '↶ Undo (10s)';
+      undoBtn.textContent = 'Undo (10s)';
     }
     if (resEl) {
-      resEl.innerHTML = `<p><b>REVERTED (${escapeHTML(
+      resEl.innerHTML = `<div class="response-body"><p><b>REVERTED (${escapeHTML(
         revertedId
-      )})</b> · Reversal audit stamp recorded on server in-memory retail ledger.</p>`;
+      )})</b> · Reversal audit stamp recorded on server in-memory retail ledger.</p></div>`;
     }
     addLocalAudit(`RETAIL_REVERTED (${revertedId})`);
   } catch {
-    if (resEl) resEl.innerHTML = '<p>Undo request failed.</p>';
+    if (resEl) resEl.innerHTML = '<div class="response-body"><p>Undo request failed.</p></div>';
   }
 }
 
@@ -956,7 +1073,7 @@ function holdToWipe() {
     b.addEventListener(evt, () => {
       if (timer) clearTimeout(timer);
       const st = el('wipe-status');
-      if (st) st.textContent = 'Session active · hold 1.2s to wipe transient browser & backend session queues';
+      if (st) st.textContent = 'Session active · hold 1.2s to purge browser & backend session queues';
     })
   );
 
@@ -988,11 +1105,11 @@ async function executeWipe() {
 
   appContainer.innerHTML = `
     <div class="wiped" data-testid="session-wiped-screen">
-      <div class="wipe-mark">⌑</div>
+      <div class="wipe-mark">[WIPED]</div>
       <h1>SESSION WIPED.</h1>
       <p>Transient browser state, active drafts, retail undo buffers, and backend in-memory session queues have been purged.</p>
       <small>Honest wipe scope: Clears local and backend session memory. Does not claim to erase external webhook messages or upstream model provider logs after transmission.</small>
-      <button type="button" id="restart" class="primary">Restart session</button>
+      <button type="button" id="restart" class="primary">Restart Session</button>
     </div>
   `;
 

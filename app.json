@@ -5,6 +5,19 @@
   "version": "1.0.0",
   "minAppVersion": "2.2.10",
   "sdk": "@evenrealities/even_hub_sdk@0.0.16",
+  "tracks": [
+    "04 · AI Assistants & Work",
+    "01 · Messaging & News (Telegram / Slack)"
+  ],
+  "networkWhitelist": [
+    "/api/draft",
+    "/api/confirm",
+    "/api/retail/commit",
+    "/api/retail/undo",
+    "/api/wipe",
+    "/api/state",
+    "/api/health"
+  ],
   "display": {
     "resolution": "576x288",
     "colorMode": "green-monochrome-4bit",

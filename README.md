@@ -145,3 +145,20 @@ npm run build     # Compiles TypeScript and builds production Vite bundle into d
 2. Ensure **Even App `v2.2.10` or later** is installed on the paired phone with Even G2 glasses connected via BLE.
 3. Package or register the WebView entry URL and `app.json` manifest using the official Even Hub developer portal / `.ehpk` packaging workflow.
 4. When opened inside the Even App WebView (`window.flutter_inappwebview`), `waitForEvenAppBridge()` automatically connects, registers the `576 × 288` startup containers (`createStartUpPageContainer`), and binds physical temple `CLICK_EVENT`, `DOUBLE_CLICK_EVENT`, `LONG_PRESS_EVENT`, and contextual menu actions.
+
+---
+
+## 9. Heads Up Hackathon Compliance & Development History Disclosure
+
+- **Tracks Entered**:
+  - **Primary Track**: `04 · AI Assistants & Work` (Claude / OpenRouter / Gemini / Google Workspace / Notion operational workflows)
+  - **Secondary Track & Special Prize**: `01 · Messaging & News` + **Best Telegram Integration** (Telegram & Slack DevOps incident intake, secret redaction, and one-tap confirmed escalation dispatch)
+- **What Existed Before Nov 23, 2026 vs. Built During the Hackathon**:
+  - **Pre-existing before Nov 23, 2026**: Only standard open-source npm packages (`@evenrealities/even_hub_sdk`, `express`, `cors`, `vite`, `typescript`, `@google/genai`). Zero application code existed prior to Nov 23, 2026.
+  - **Built 100% during the Hackathon (Nov 23–29, 2026)**: All `EYE-N.` source code (`src/main.ts`, `src/style.css`, `src/utils/engine.ts`, `src/utils/evenBridge.ts`, `src/utils/engine.test.ts`, `server/index.ts`, `app.json`), the 576×288 Even G2 monochrome card interface, pre-model redaction engine, strict 3-line `LumenCard` validator, domain safety invariants across 7 workplace modes, Retail >20% shrinkage gate with 10-second undo, and automated unit tests.
+- **API & SDK Feature Requests (Optional Hackathon Feedback)**:
+  1. `@evenrealities/even_hub_sdk`: Native 16kHz PCM / Opus WebSocket framing helper on `AudioEvent` for one-line streaming to Whisper/STT servers.
+  2. `@evenrealities/even_hub_sdk`: Firmware-level countdown bar property on `TextContainerProperty` for time-boxed actions (e.g., 10-second Retail Undo and 1.2s Hold-to-Wipe).
+  3. `@evenrealities/even_hub_sdk`: Normalized step delta values on `SCROLL_TOP_EVENT` / `SCROLL_BOTTOM_EVENT` from the R1 Ring.
+  4. Even Hub Platform: Pairing-code webhook bridge for binding a Telegram Bot / channel directly to an active G2 session without WebView OAuth popups.
+  5. `@evenrealities/evenhub-simulator`: Headless CLI snapshot dump (`--dump-json` / `--dump-png`) for automated CI testing.
