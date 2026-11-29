@@ -1,0 +1,10 @@
+{
+  "name": "EYE-N",
+  "description": "Privacy-first glanceable AI workplace assistant for Even G2 smart glasses with redaction, strict 3-line card schema validation, risk-gated confirmation, and native Even Hub SDK hardware integration.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

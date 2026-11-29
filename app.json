@@ -1,0 +1,21 @@
+{
+  "name": "EYE-N.",
+  "tagline": "See it. Solve it. Send it.",
+  "description": "Privacy-first glanceable AI decision-support assistant for Even Realities G2 smart glasses.",
+  "version": "1.0.0",
+  "minAppVersion": "2.2.10",
+  "sdk": "@evenrealities/even_hub_sdk@0.0.16",
+  "display": {
+    "resolution": "576x288",
+    "colorMode": "green-monochrome-4bit",
+    "brightnessLevels": [0, 1, 2, 3, 4]
+  },
+  "events": [
+    "CLICK_EVENT",
+    "DOUBLE_CLICK_EVENT",
+    "LONG_PRESS_EVENT",
+    "LONG_PRESS_RELEASE_EVENT",
+    "menuItemClickEvent"
+  ],
+  "status": "native-even-hub-sdk-wired-with-browser-simulator-fallback"
+}

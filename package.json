@@ -1,0 +1,29 @@
+{
+  "name": "eye-n-even-g2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server/index.ts",
+    "start": "tsx server/index.ts",
+    "server": "tsx server/index.ts",
+    "build": "tsc -b && vite build",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/utils/engine.test.ts",
+    "preview": "vite preview --host 0.0.0.0 --port 3000"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "latest",
+    "@google/genai": "^3.6.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2",
+    "tsx": "^4.19.2",
+    "vite": "^6.0.0"
+  }
+}
