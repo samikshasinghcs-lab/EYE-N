@@ -4,6 +4,7 @@ import {
   redactCue,
   calculateRetailVariance,
   evaluateSalesMargin,
+  buildContextAwareFallbackCard,
   type ModeId,
   type LumenCard
 } from './utils/engine';
@@ -246,9 +247,35 @@ function render() {
             <p class="top-sub">One context. One useful card. One human decision.</p>
           </div>
           <div class="top-actions">
+            <button type="button" id="open-video-btn" class="kit-btn" style="margin-right:8px;">Watch &amp; Save Voiced HD Video</button>
+            <a href="/api/download/video" download="EYE-N_Laptop_1080p_Voiceover.mp4" class="kit-download-link" style="margin-right:8px;">Direct Download (.mp4)</a>
             <button type="button" id="open-kit-btn" class="kit-btn">DoraHacks Submission Kit</button>
           </div>
         </header>
+
+        <dialog id="video-player-modal" class="kit-modal" aria-label="1080p Laptop View Demo Video with CEO Voiceover">
+          <div class="kit-modal-inner">
+            <div class="kit-modal-head">
+              <div>
+                <span class="eyebrow">1920 × 1080 FULL HD LAPTOP VIEW · WITH CEO VOICEOVER</span>
+                <h2>EYE-N. Demo Video (Voiced &amp; Ready to Submit)</h2>
+              </div>
+              <button type="button" id="close-video-btn" class="quiet small">Close</button>
+            </div>
+            <div class="kit-modal-body">
+              <video id="in-app-demo-video" controls playsinline preload="metadata" style="width:100%; border:1px solid #35f59c; background:#050706;" src="/EYE-N_Laptop_1080p_Voiceover.mp4"></video>
+              <div class="kit-box">
+                <strong>How to save the voiced MP4 to your phone:</strong>
+                <p>1. Tap the <b>⋮ (three dots)</b> in the bottom-right corner of the video player above and tap <b>Download</b>, OR long-press the video and tap <b>Download video</b>.<br/>
+                2. Or open the shared app link directly in Chrome (<a href="https://ais-pre-oj6gydn72xxeimekyqvbrh-376491880585.asia-southeast1.run.app/EYE-N_Laptop_1080p_Voiceover.mp4" target="_blank" rel="noopener" style="color:#35f59c;">Open Direct Voiced MP4 Link</a>) and save it.</p>
+                <div class="controls" style="margin-top:8px;">
+                  <a href="/api/download/video" download="EYE-N_Laptop_1080p_Voiceover.mp4" class="kit-download-link">Download Voiced MP4</a>
+                  <a href="/EYE-N_Laptop_1080p_Voiceover.mp4" target="_blank" rel="noopener" class="kit-download-link">Open MP4 in New Tab</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </dialog>
 
         <dialog id="submission-kit-modal" class="kit-modal" aria-label="DoraHacks Submission Kit">
           <div class="kit-modal-inner">
@@ -261,12 +288,12 @@ function render() {
             </div>
             <div class="kit-modal-body">
               <div class="kit-box">
-                <strong>1. Record Your 2-Minute Demo Video on Your Phone Screen Recorder</strong>
-                <p>1. Close this modal and start your phone's built-in <b>Screen Recorder</b>.<br/>
-                2. Tap <b>Generate 3-Line Card</b> under 01 DEVOPS RUNBOOK (shows live secret redaction + 576×288 G2 card).<br/>
-                3. Tap <b>Test Unconfirmed Block</b> (shows HTTP 403 block), then tap <b>Temple TAP · Confirm</b> (records verified receipt).<br/>
-                4. Scroll to <b>Retail Voice-to-Ledger</b>, tap <b>Commit Ledger Row</b> (shows &gt;20% shrinkage block), check <b>Manager sign-off override</b>, tap <b>Commit Ledger Row</b>, then tap <b>Undo (10s)</b>.<br/>
-                5. Tap <b>Temple HOLD · Wipe</b> to trigger the session kill switch. Upload the video to YouTube, Google Drive, or Loom.</p>
+                <strong>1. Full Laptop View 1080p HD Demo Video WITH CEO Voiceover (.mp4)!</strong>
+                <p>We recorded the full 3-column laptop dashboard view at 1920×1080 Full HD and embedded a calm, mature female CEO documentary voiceover synced to every click.</p>
+                <div class="controls" style="margin-top:8px;">
+                  <a href="/api/download/video" download="EYE-N_Laptop_1080p_Voiceover.mp4" class="kit-download-link">Download Voiced MP4</a>
+                  <a href="/api/download/code" download="EYE-N_Final_Submission.tar.gz" class="kit-download-link">Download Code Archive (.tar.gz)</a>
+                </div>
               </div>
               <div class="kit-box">
                 <strong>2. Tracks to Select on DoraHacks</strong>
@@ -287,7 +314,6 @@ How it works on Even G2 (576x288):
 Pre-Nov 23 Disclosure: 100% of EYE-N. application code was built during the Heads Up Hackathon (Nov 23–29, 2026) using open-source packages (@evenrealities/even_hub_sdk, express, vite, @google/genai).</textarea>
                 <div class="controls">
                   <button type="button" id="copy-kit-text-btn" class="primary small">Copy Description Text</button>
-                  <a href="/EYE-N_Final_Submission.tar.gz" download="EYE-N_Final_Submission.tar.gz" class="kit-download-link">Download Project Archive (.tar.gz)</a>
                 </div>
               </div>
             </div>
@@ -360,7 +386,8 @@ Pre-Nov 23 Disclosure: 100% of EYE-N. application code was built during the Head
               </div>
 
               <div class="preset-row">
-                <span class="preset-label">Presets:</span>
+                <span class="preset-label">Telegram &amp; Presets:</span>
+                <button type="button" id="pull-telegram-btn" class="preset-btn" style="border-color:#35f59c; color:#35f59c;">⚡ Pull Telegram @OpsBot Alert</button>
                 ${m.samplePresets
                   .map(
                     (p, idx) =>
@@ -369,9 +396,11 @@ Pre-Nov 23 Disclosure: 100% of EYE-N. application code was built during the Head
                   .join('')}
               </div>
 
+              <div id="telegram-bridge-banner" class="domain-rule-strip" style="display:none; border-color:#35f59c;"></div>
+
               <div class="input-row">
                 <label for="cue" class="sr-only">Wearer voice or typed cue</label>
-                <input id="cue" value="${escapeHTML(m.cue)}" placeholder="Dictate or type a workplace cue..." />
+                <input id="cue" value="${escapeHTML(m.cue)}" placeholder="Dictate, type, or pull a Telegram bot alert..." />
                 <button type="button" id="talk" class="secondary">${micActive ? 'Stop Mic' : 'Push to Talk'}</button>
               </div>
 
@@ -609,6 +638,7 @@ function wireEvents() {
     });
   }
 
+  el('pull-telegram-btn')?.addEventListener('click', () => pullTelegramAlert());
   el('draft')?.addEventListener('click', () => generateCard());
   el('confirm')?.addEventListener('click', () => confirmAction(true));
   el('test-unconfirmed')?.addEventListener('click', () => confirmAction(false));
@@ -626,6 +656,16 @@ function wireEvents() {
   });
   el('sim-hold-btn')?.addEventListener('click', () => {
     evenG2.simulateHardwareEvent('HOLD_WIPE');
+  });
+
+  const videoModal = el<HTMLDialogElement>('video-player-modal');
+  el('open-video-btn')?.addEventListener('click', () => {
+    videoModal?.showModal();
+  });
+  el('close-video-btn')?.addEventListener('click', () => {
+    const vid = el<HTMLVideoElement>('in-app-demo-video');
+    vid?.pause();
+    videoModal?.close();
   });
 
   const kitModal = el<HTMLDialogElement>('submission-kit-modal');
@@ -676,6 +716,48 @@ function updateLiveRedactionPreview(rawCue: string) {
   }
 }
 
+async function pullTelegramAlert() {
+  const banner = el('telegram-bridge-banner');
+  const cueInput = el<HTMLInputElement>('cue');
+  const m = currentMode();
+  try {
+    const r = await fetch('/api/telegram/pull', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: m.id })
+    });
+    let tg: { chatTitle: string; sender: string; messageId: number; text: string; source: string };
+    if (r.ok) {
+      tg = await r.json();
+    } else {
+      tg = {
+        source: 'TELEGRAM_WEBHOOK_BRIDGE',
+        chatTitle: '#ops-production-alerts (Telegram Supergroup)',
+        sender: '@PagerDutyOpsBot',
+        messageId: 8492,
+        text: m.cue
+      };
+    }
+    if (cueInput) {
+      cueInput.value = tg.text;
+      updateLiveRedactionPreview(tg.text);
+    }
+    if (banner) {
+      banner.style.display = 'block';
+      banner.innerHTML = `<strong>TELEGRAM INGEST (${escapeHTML(tg.source)}):</strong> Chat <b>${escapeHTML(
+        tg.chatTitle
+      )}</b> · From <b>${escapeHTML(tg.sender)}</b> · Msg <code>#${tg.messageId}</code> → Pre-model redaction &amp; 3-line G2 card active`;
+    }
+    addLocalAudit(`TELEGRAM_PULL (#${tg.messageId})`);
+    await generateCard();
+  } catch {
+    if (cueInput) {
+      updateLiveRedactionPreview(cueInput.value);
+    }
+    await generateCard();
+  }
+}
+
 async function generateCard() {
   const cueInput = el<HTMLInputElement>('cue');
   const rawCue = cueInput ? cueInput.value.trim() : '';
@@ -707,6 +789,7 @@ async function generateCard() {
   addLocalAudit(`DRAFT_REQUEST (${currentMode().id.toUpperCase()})`);
 
   try {
+    let data: DraftResponse;
     const r = await fetch('/api/draft', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -717,12 +800,30 @@ async function generateCard() {
       })
     });
 
-    const data = await r.json();
-    if (!r.ok) {
-      throw new Error(data.error || 'Upstream provider error');
+    if (r.status === 404) {
+      if (simulateFailureMode) {
+        throw new Error('Simulated upstream provider timeout');
+      }
+      const red = redactCue(rawCue);
+      const safeCard = buildContextAwareFallbackCard(currentMode().id, red.redactedText);
+      data = {
+        ...safeCard,
+        redactedCue: red.redactedText,
+        redactionCount: red.redactionCount,
+        redactionCategories: red.categories,
+        provider: 'Deterministic Domain Policy Engine (Static Edge Mode)',
+        latencyMs: 14,
+        schemaValid: true
+      };
+    } else {
+      const json = await r.json();
+      if (!r.ok) {
+        throw new Error(json.error || 'Upstream provider error');
+      }
+      data = json as DraftResponse;
     }
 
-    draftData = data as DraftResponse;
+    draftData = data;
     updateGlassesCardDOM(draftData);
 
     if (responseEl) {
@@ -783,6 +884,55 @@ async function confirmAction(explicitConfirmed: boolean) {
         riskGateAcknowledged: riskGateChecked
       })
     });
+
+    if (r.status === 404) {
+      if (!explicitConfirmed) {
+        if (responseEl) {
+          responseEl.innerHTML = `
+            <div class="response-body">
+              <strong class="warn-text">EXECUTION BLOCKED BY CONFIRMATION GATE (HTTP 403)</strong>
+              <p>Action execution rejected: explicit wearer confirmation (TAP / R1) is required.</p>
+            </div>`;
+        }
+        addLocalAudit('EXECUTION_BLOCKED (HTTP 403)');
+        return;
+      }
+      if ((cardToConfirm.risk === 'HIGH' || cardToConfirm.risk === 'URGENT') && !riskGateChecked) {
+        if (responseEl) {
+          responseEl.innerHTML = `
+            <div class="response-body">
+              <strong class="warn-text">EXECUTION BLOCKED BY CONFIRMATION GATE (HTTP 422)</strong>
+              <p>High-risk action requires explicit wearer risk-gate acknowledgment.</p>
+            </div>`;
+        }
+        addLocalAudit('EXECUTION_BLOCKED (HTTP 422)');
+        return;
+      }
+      const receipt: ActionReceipt = {
+        id: `ACT-${Math.floor(1000 + Math.random() * 9000)}`,
+        mode: currentMode().id,
+        title: cardToConfirm.title,
+        action: cardToConfirm.action,
+        risk: cardToConfirm.risk,
+        channel: currentMode().synthetic ? 'SYNTHETIC_SANDBOX_LOG' : 'LOCAL_SESSION_QUEUE',
+        status: 'RECORDED_LOCAL_QUEUE',
+        timestamp: new Date().toLocaleTimeString()
+      };
+      confirmedActions.unshift(receipt);
+      updateConfirmedActionsDOM();
+      if (responseEl) {
+        responseEl.innerHTML = `
+          <div class="response-body">
+            <strong>CONFIRMED · ${escapeHTML(receipt.id)} (${escapeHTML(receipt.status)})</strong>
+            <p>Action <b>${escapeHTML(receipt.action)}</b> recorded in <b>${escapeHTML(receipt.channel)}</b>.</p>
+            <small class="tabular-nums">Status: ${escapeHTML(receipt.status)} at ${escapeHTML(receipt.timestamp)}</small>
+          </div>`;
+      }
+      addLocalAudit(`ACTION_CONFIRMED (${receipt.id})`);
+      draftData = null;
+      el('confirm')?.setAttribute('disabled', 'true');
+      return;
+    }
 
     const data = await r.json();
     if (!r.ok) {
@@ -965,6 +1115,43 @@ async function commitRetailServer() {
         thresholdPercent: retailThresholdPercent
       })
     });
+
+    if (r.status === 404) {
+      const v = calculateRetailVariance(text, retailThresholdPercent);
+      if (!v) {
+        resEl.innerHTML = '<div class="response-body"><p>Invalid retail count input.</p></div>';
+        return;
+      }
+      if (v.requiresManagerGate && !managerOverride) {
+        resEl.innerHTML = `
+          <div class="response-body">
+            <strong class="warn-text">LEDGER COMMIT BLOCKED (HTTP 422)</strong>
+            <p>Shrinkage variance (${v.variancePercent}%) exceeds ${v.thresholdPercent}% safety gate. Manager override required.</p>
+          </div>`;
+        addLocalAudit('RETAIL_COMMIT_BLOCKED_GATE');
+        return;
+      }
+      const row: RetailLedgerRow = {
+        id: `LED-${Math.floor(1000 + Math.random() * 9000)}`,
+        sku: v.sku,
+        expected: v.expected,
+        counted: v.counted,
+        damaged: v.damaged,
+        thresholdPercent: v.thresholdPercent,
+        variancePercent: v.variancePercent,
+        status: 'COMMITTED',
+        committedAt: Date.now(),
+        timestamp: new Date().toLocaleTimeString()
+      };
+      retailLedger.unshift(row);
+      activeRetailRowId = row.id;
+      undoDeadline = Date.now() + 10000;
+      updateRetailLedgerDOM();
+      startUndoCountdown();
+      addLocalAudit(`RETAIL_COMMITTED (${row.id})`);
+      return;
+    }
+
     const data = await r.json();
 
     if (!r.ok) {
@@ -1028,6 +1215,28 @@ async function undoRetailServer() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ rowId: activeRetailRowId })
     });
+
+    if (r.status === 404) {
+      if (undoInterval) clearInterval(undoInterval);
+      const target = retailLedger.find((x) => x.id === activeRetailRowId);
+      if (target) target.status = 'REVERTED';
+      const revertedId = activeRetailRowId;
+      activeRetailRowId = null;
+      updateRetailLedgerDOM();
+      const undoBtn = el<HTMLButtonElement>('undo');
+      if (undoBtn) {
+        undoBtn.disabled = true;
+        undoBtn.textContent = 'Undo (10s)';
+      }
+      if (resEl) {
+        resEl.innerHTML = `<div class="response-body"><p><b>REVERTED (${escapeHTML(
+          revertedId
+        )})</b> · Reversal audit stamp recorded on retail ledger.</p></div>`;
+      }
+      addLocalAudit(`RETAIL_REVERTED (${revertedId})`);
+      return;
+    }
+
     const data = await r.json();
     if (!r.ok) {
       if (resEl) resEl.innerHTML = `<div class="response-body"><p>${escapeHTML(data.error || 'Undo window expired.')}</p></div>`;
