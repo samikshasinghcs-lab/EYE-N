@@ -246,79 +246,7 @@ function render() {
             <h1>See it. Solve it. Send it.</h1>
             <p class="top-sub">One context. One useful card. One human decision.</p>
           </div>
-          <div class="top-actions">
-            <button type="button" id="open-video-btn" class="kit-btn" style="margin-right:8px;">Watch &amp; Save Voiced HD Video</button>
-            <a href="/api/download/video" download="EYE-N_Laptop_1080p_Voiceover.mp4" class="kit-download-link" style="margin-right:8px;">Direct Download (.mp4)</a>
-            <button type="button" id="open-kit-btn" class="kit-btn">DoraHacks Submission Kit</button>
-          </div>
         </header>
-
-        <dialog id="video-player-modal" class="kit-modal" aria-label="1080p Laptop View Demo Video with CEO Voiceover">
-          <div class="kit-modal-inner">
-            <div class="kit-modal-head">
-              <div>
-                <span class="eyebrow">1920 × 1080 FULL HD LAPTOP VIEW · WITH CEO VOICEOVER</span>
-                <h2>EYE-N. Demo Video (Voiced &amp; Ready to Submit)</h2>
-              </div>
-              <button type="button" id="close-video-btn" class="quiet small">Close</button>
-            </div>
-            <div class="kit-modal-body">
-              <video id="in-app-demo-video" controls playsinline preload="metadata" style="width:100%; border:1px solid #35f59c; background:#050706;" src="/EYE-N_Laptop_1080p_Voiceover.mp4"></video>
-              <div class="kit-box">
-                <strong>How to save the voiced MP4 to your phone:</strong>
-                <p>1. Tap the <b>⋮ (three dots)</b> in the bottom-right corner of the video player above and tap <b>Download</b>, OR long-press the video and tap <b>Download video</b>.<br/>
-                2. Or open the shared app link directly in Chrome (<a href="https://ais-pre-oj6gydn72xxeimekyqvbrh-376491880585.asia-southeast1.run.app/EYE-N_Laptop_1080p_Voiceover.mp4" target="_blank" rel="noopener" style="color:#35f59c;">Open Direct Voiced MP4 Link</a>) and save it.</p>
-                <div class="controls" style="margin-top:8px;">
-                  <a href="/api/download/video" download="EYE-N_Laptop_1080p_Voiceover.mp4" class="kit-download-link">Download Voiced MP4</a>
-                  <a href="/EYE-N_Laptop_1080p_Voiceover.mp4" target="_blank" rel="noopener" class="kit-download-link">Open MP4 in New Tab</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </dialog>
-
-        <dialog id="submission-kit-modal" class="kit-modal" aria-label="DoraHacks Submission Kit">
-          <div class="kit-modal-inner">
-            <div class="kit-modal-head">
-              <div>
-                <span class="eyebrow">PHONE SUBMISSION READY · NO LAPTOP OR GLASSES REQUIRED</span>
-                <h2>DoraHacks Copy-Paste &amp; Video Guide</h2>
-              </div>
-              <button type="button" id="close-kit-btn" class="quiet small">Close</button>
-            </div>
-            <div class="kit-modal-body">
-              <div class="kit-box">
-                <strong>1. Full Laptop View 1080p HD Demo Video WITH CEO Voiceover (.mp4)!</strong>
-                <p>We recorded the full 3-column laptop dashboard view at 1920×1080 Full HD and embedded a calm, mature female CEO documentary voiceover synced to every click.</p>
-                <div class="controls" style="margin-top:8px;">
-                  <a href="/api/download/video" download="EYE-N_Laptop_1080p_Voiceover.mp4" class="kit-download-link">Download Voiced MP4</a>
-                  <a href="/api/download/code" download="EYE-N_Final_Submission.tar.gz" class="kit-download-link">Download Code Archive (.tar.gz)</a>
-                </div>
-              </div>
-              <div class="kit-box">
-                <strong>2. Tracks to Select on DoraHacks</strong>
-                <code>Primary Track: 04 · AI Assistants &amp; Work  |  Secondary Track: 01 · Messaging &amp; News (+ Best Telegram Integration)</code>
-              </div>
-              <div class="kit-box">
-                <strong>3. One-Tap Copy Description &amp; Pre-Nov 23 Disclosure</strong>
-                <textarea id="kit-copy-textarea" readonly rows="7">EYE-N. — See it. Solve it. Send it.
-One context. One useful card. One human decision.
-
-Problem: Frontline engineers, on-call SREs, and retail associates lose focus when pulling out a phone to read Telegram/Slack alerts, verify sales margin floors, or log stock counts, while risking leaking secrets/PII to LLMs.
-Who it is for: DevOps/SRE teams on Telegram & Slack, retail inventory teams, and field technicians.
-How it works on Even G2 (576x288):
-1. Read & Redact: Captures voice/Telegram cues via Push-to-Talk (bridge.audioControl) and masks API keys ([SECRET]), emails ([EMAIL]), phone numbers, and names ([IDENTIFIER]) before calling the model.
-2. Solve: Validates output into a strict 3-line LumenCard (<=44 chars/line) validated by @evenrealities/even_hub_sdk v0.0.16 (validateEvenHubPageContainer).
-3. Write: One Temple TAP (CLICK_EVENT) confirms and dispatches; 2x TAP (DOUBLE_CLICK_EVENT) cancels; Temple HOLD (LONG_PRESS_EVENT) wipes browser and server session memory. Unconfirmed actions are blocked (HTTP 403/422).
-
-Pre-Nov 23 Disclosure: 100% of EYE-N. application code was built during the Heads Up Hackathon (Nov 23–29, 2026) using open-source packages (@evenrealities/even_hub_sdk, express, vite, @google/genai).</textarea>
-                <div class="controls">
-                  <button type="button" id="copy-kit-text-btn" class="primary small">Copy Description Text</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </dialog>
 
         <div class="workspace">
           <section class="left">
@@ -656,39 +584,6 @@ function wireEvents() {
   });
   el('sim-hold-btn')?.addEventListener('click', () => {
     evenG2.simulateHardwareEvent('HOLD_WIPE');
-  });
-
-  const videoModal = el<HTMLDialogElement>('video-player-modal');
-  el('open-video-btn')?.addEventListener('click', () => {
-    videoModal?.showModal();
-  });
-  el('close-video-btn')?.addEventListener('click', () => {
-    const vid = el<HTMLVideoElement>('in-app-demo-video');
-    vid?.pause();
-    videoModal?.close();
-  });
-
-  const kitModal = el<HTMLDialogElement>('submission-kit-modal');
-  el('open-kit-btn')?.addEventListener('click', () => {
-    kitModal?.showModal();
-  });
-  el('close-kit-btn')?.addEventListener('click', () => {
-    kitModal?.close();
-  });
-  el('copy-kit-text-btn')?.addEventListener('click', () => {
-    const ta = el<HTMLTextAreaElement>('kit-copy-textarea');
-    const copyBtn = el<HTMLButtonElement>('copy-kit-text-btn');
-    if (ta) {
-      navigator.clipboard?.writeText(ta.value).catch(() => {
-        ta.select();
-      });
-      if (copyBtn) {
-        copyBtn.textContent = 'Copied to Clipboard';
-        setTimeout(() => {
-          copyBtn.textContent = 'Copy Description Text';
-        }, 2000);
-      }
-    }
   });
 
   holdToWipe();
